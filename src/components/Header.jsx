@@ -15,7 +15,7 @@ import {
   Divider,
   Container,
 } from "@mui/material";
-
+import CloseIcon from "@mui/icons-material/Close";
 import { Menu as MenuIcon, Search as SearchIcon } from "@mui/icons-material";
 import { Images } from "../assets/images";
 import Colors from "../assets/style/Colors";
@@ -133,61 +133,89 @@ const Header = () => {
       </AppBar>
       {/* Mobile Drawer */}
       <Drawer
-        anchor="left"
-        open={mobileDrawerOpen}
-        onClose={handleToggleDrawer}
-        sx={{
-          "& .MuiDrawer-paper": {
-            width: 260,
-          },
-        }}
-      >
-        <Box sx={{ p: 2 }}>
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              backgroundColor: "#f3f4f6",
-              px: 1.5,
-              py: 0.5,
-              borderRadius: 2,
-              mb: 2,
+  anchor="left"
+  open={mobileDrawerOpen}
+  onClose={handleToggleDrawer}
+  sx={{
+    "& .MuiDrawer-paper": {
+      width: 260,
+    },
+  }}
+>
+  <Box sx={{ p: 2 }}>
+    
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        mb: 2,
+      }}
+    >
+      <Box
+        component="img"
+        src={Images.logo}
+        alt="logo"
+        sx={{ height: 28 }}
+      />
+
+      <IconButton onClick={handleToggleDrawer}>
+        <CloseIcon />
+      </IconButton>
+    </Box>
+
+    
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        backgroundColor: "#f3f4f6",
+        px: 1.5,
+        py: 0.5,
+        borderRadius: 2,
+        mb: 2,
+      }}
+    >
+      <SearchIcon sx={{ fontSize: 18 }} />
+      <InputBase placeholder="Search" sx={{ ml: 1, fontSize: 14 }} />
+    </Box>
+
+    <Divider />
+
+    {/* Nav Items */}
+    <List>
+      {navItems.map((item, index) => (
+        <ListItem button key={index}>
+          <ListItemText
+            primary={item}
+            primaryTypographyProps={{
+              fontWeight: index === 0 ? 600 : 500,
+              color:
+                index === 0
+                  ? Colors.primary
+                  : Colors.navGreyColor,
             }}
-          >
-            <SearchIcon sx={{ fontSize: 18 }} />
-            <InputBase placeholder="Search" sx={{ ml: 1, fontSize: 14 }} />
-          </Box>
+          />
+        </ListItem>
+      ))}
+    </List>
 
-          <Divider />
+    
+    <Button
+      fullWidth
+      variant="contained"
+      sx={{
+        mt: 2,
+        textTransform: "none",
+        borderRadius: 2,
+        backgroundColor: Colors.primary,
+      }}
+    >
+      Resume Builder
+    </Button>
+  </Box>
+</Drawer>
 
-          <List>
-            {navItems.map((item, index) => (
-              <ListItem button key={index}>
-                <ListItemText
-                  primary={item}
-                  primaryTypographyProps={{
-                    fontWeight: index === 0 ? 600 : 500,
-                    color: index === 0 ? Colors.primary : Colors.navGreyColor,
-                  }}
-                />
-              </ListItem>
-            ))}
-          </List>
-
-          <Button
-            fullWidth
-            variant="contained"
-            sx={{
-              mt: 2,
-              textTransform: "none",
-              borderRadius: 2,
-              backgroundColor: Colors.primary,
-            }}
-          >
-            Resume Builder
-          </Button>
-        </Box>
-      </Drawer>
     </>
   );
 };

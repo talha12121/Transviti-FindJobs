@@ -304,103 +304,127 @@ const Home = () => {
               </Typography>
             </Box>
 
-            <Paper
-              elevation={0}
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                flexWrap: { xs: "wrap", md: "nowrap" },
-                borderRadius: 2,
-                px: { xs: 1, md: 2 },
-                py: 1.5,
-                gap: { xs: 1, md: 0 },
-              }}
-            >
-              <InputBase
-                placeholder="Job Title, Company, or Keywords"
-                sx={{
-                  flex: 1,
-                  fontSize: 14,
-                  minWidth: { xs: "100%", md: "auto" },
-                }}
-              />
+          <Paper
+  elevation={0}
+  sx={{
+    display: "flex",
+    alignItems: "center",
+    flexWrap: { xs: "wrap", md: "nowrap" },
+    borderRadius: 2,
+    px: { xs: 1, md: 2 },
+    py: 1.5,
+    gap: { xs: 1, md: 0 },
+  }}
+>
+  {/* Job Search Input */}
+  <InputBase
+    placeholder="Job Title, Company, or Keywords"
+    sx={{
+      flex: 1,
+      fontSize: 14,
+      minWidth: { xs: "100%", md: "auto" },
+      borderBottom: {
+        xs: "1px solid #E9ECEF",
+        md: "none",
+      },
+      pb: { xs: 1, md: 0 },
+    }}
+  />
 
-              <Divider
-                orientation="vertical"
-                flexItem
-                sx={{
-                  display: { xs: "none", md: "block" },
-                  my: 2,
-                  borderColor: "#E9ECEF",
-                }}
-              />
+  {/* Divider (Desktop only) */}
+  <Divider
+    orientation="vertical"
+    flexItem
+    sx={{
+      display: { xs: "none", md: "block" },
+      my: 2,
+      borderColor: "#E9ECEF",
+    }}
+  />
 
-              <Select
-                defaultValue=""
-                displayEmpty
-                IconComponent={KeyboardArrowDownRoundedIcon}
-                sx={{
-                  minWidth: { xs: "100%", md: 160 },
-                  fontSize: 14,
-                  fontFamily: '"Neue Haas Display", Arial, sans-serif',
-                  "& .MuiOutlinedInput-notchedOutline": { border: "none" },
-                }}
-              >
-                <MenuItem value="">Select Location</MenuItem>
-                <MenuItem value="ny">New York</MenuItem>
-                <MenuItem value="ca">California</MenuItem>
-                <MenuItem value="tx">Texas</MenuItem>
-              </Select>
+  {/* Location Select */}
+  <Select
+    defaultValue=""
+    displayEmpty
+    IconComponent={KeyboardArrowDownRoundedIcon}
+    sx={{
+      minWidth: { xs: "100%", md: 160 },
+      fontSize: 14,
+      borderBottom: {
+        xs: "1px solid #E9ECEF",
+        md: "none",
+      },
+      pb: { xs: 1, md: 0 },
+      "& .MuiOutlinedInput-notchedOutline": {
+        border: "none",
+      },
+    }}
+  >
+    <MenuItem value="">Select Location</MenuItem>
+    <MenuItem value="ny">USA</MenuItem>
+    <MenuItem value="ca">Dubai</MenuItem>
+    <MenuItem value="tx">Malaysia</MenuItem>
+  </Select>
 
-              <Divider
-                orientation="vertical"
-                flexItem
-                sx={{
-                  display: { xs: "none", md: "block" },
-                  my: 2,
-                  borderColor: "#E9ECEF",
-                }}
-              />
+  {/* Divider (Desktop only) */}
+  <Divider
+    orientation="vertical"
+    flexItem
+    sx={{
+      display: { xs: "none", md: "block" },
+      my: 2,
+      borderColor: "#E9ECEF",
+    }}
+  />
 
-              <Select
-                defaultValue=""
-                displayEmpty
-                IconComponent={KeyboardArrowDownRoundedIcon}
-                sx={{
-                  minWidth: { xs: "100%", md: 130 },
-                  fontSize: 14,
-                  fontFamily: '"Neue Haas Display", Arial, sans-serif',
-                  "& .MuiOutlinedInput-notchedOutline": { border: "none" },
-                }}
-              >
-                <MenuItem value="">Job Type</MenuItem>
-                <MenuItem value="full">Full Time</MenuItem>
-                <MenuItem value="part">Part Time</MenuItem>
-                <MenuItem value="remote">Remote</MenuItem>
-              </Select>
+  {/* Job Type Select */}
+  <Select
+    defaultValue=""
+    displayEmpty
+    IconComponent={KeyboardArrowDownRoundedIcon}
+    sx={{
+      minWidth: { xs: "100%", md: 130 },
+      fontSize: 14,
+      borderBottom: {
+        xs: "1px solid #E9ECEF",
+        md: "none",
+      },
+      pb: { xs: 1, md: 0 },
+      "& .MuiOutlinedInput-notchedOutline": {
+        border: "none",
+      },
+    }}
+  >
+    <MenuItem value="">Job Type</MenuItem>
+    <MenuItem value="full">Full Time</MenuItem>
+    <MenuItem value="part">Part Time</MenuItem>
+    <MenuItem value="remote">Remote</MenuItem>
+  </Select>
 
-              <Button
-                variant="contained"
-                sx={{
-                  ml: { xs: 0, md: 2 },
-                  mt: { xs: 1, md: 0 },
-                  width: { xs: "100%", md: "20%" },
-                  textTransform: "none",
-                  borderRadius: "8px",
-                  fontSize: 13,
-                  boxShadow: "none !important",
-                  backgroundColor: Colors.primary,
-                }}
-              >
-                <Box
-                  component="img"
-                  src={Images.searchIconWhite}
-                  width="15px"
-                  sx={{ mr: 1 }}
-                />
-                Search
-              </Button>
-            </Paper>
+  {/* Search Button */}
+  <Button
+    variant="contained"
+    sx={{
+      ml: { xs: 0, md: 2 },
+      mt: { xs: 1, md: 0 },
+      width: { xs: "100%", md: "20%" },
+      textTransform: "none",
+      borderRadius: "8px",
+      fontSize: 13,
+      boxShadow: "none !important",
+      backgroundColor: Colors.primary,
+    }}
+  >
+    <Box
+      component="img"
+      src={Images.searchIconWhite}
+      width="15px"
+      sx={{ mr: 1 }}
+    />
+    Search
+  </Button>
+</Paper>
+
 
             <Box
               sx={{
