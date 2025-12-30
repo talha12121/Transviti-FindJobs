@@ -68,7 +68,7 @@ const Header = () => {
               <Box
                 sx={{
                   display: { xs: "none", lg: "flex" },
-                  gap: 3,
+                  gap: "16px",
                   ml: 4,
                 }}
               >
@@ -98,7 +98,7 @@ const Header = () => {
                   px: 2,
                   py: "6px",
                   borderRadius: 2,
-                  width: 200,
+                  width: "180px",
                 }}
               >
                 <Box component="img" src={Images.searchIconGrey} width={14} />
